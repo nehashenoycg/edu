@@ -1,5 +1,5 @@
 ---
-date: 2026-11-24T18:17:18Z
+date: 2026-11-25T12:52:08Z
 title: "chainctl libraries policy binding create"
 slug: chainctl_libraries_policy_binding_create
 url: /platform/chainctl/chainctl-docs/chainctl_libraries_policy_binding_create/

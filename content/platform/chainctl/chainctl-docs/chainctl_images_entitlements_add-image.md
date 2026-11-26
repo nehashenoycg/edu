@@ -1,5 +1,5 @@
 ---
-date: 2026-11-24T18:17:18Z
+date: 2026-11-25T12:52:08Z
 title: "chainctl images entitlements add-image"
 slug: chainctl_images_entitlements_add-image
 url: /platform/chainctl/chainctl-docs/chainctl_images_entitlements_add-image/

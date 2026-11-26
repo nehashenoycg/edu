@@ -830,7 +830,7 @@
       },
       "chainguard.platform.argos.ArgosDocumentFileBinding.FailureReason": {
         "default": "FAILURE_REASON_UNSPECIFIED",
-        "description": "FailureReason is the category of a failed analysis. New values may\nappear; a client that does not know a value treats it as\nFAILURE_REASON_UNSPECIFIED.\n\n - FAILURE_REASON_UNSPECIFIED: No reason was recorded, or the file did not fail.\n - FAILURE_REASON_TOO_LARGE: The finding is larger than the platform processes.\n - FAILURE_REASON_UNSUPPORTED_ECOSYSTEM: The package's ecosystem is not one the platform analyzes.\n - FAILURE_REASON_NO_PACKAGE: The finding does not describe a package the platform can analyze.\n - FAILURE_REASON_NO_VERSION: The version of the package the finding is about could not be\ndetermined.\n - FAILURE_REASON_VERSION_NOT_PUBLISHED: The package exists, but the version in the finding is not a published\nrelease.\n - FAILURE_REASON_UNKNOWN_PACKAGE: No registry the platform checks publishes the package.\n - FAILURE_REASON_INVALID_COORDINATE: The package name or coordinate is malformed, or does not resolve to a\nsingle package.\n - FAILURE_REASON_NO_REPO_URL: No source repository was found for the package.\n - FAILURE_REASON_REPO_URL_NOT_GIT: The package's source repository is not a git repository.\n - FAILURE_REASON_REPO_HAS_NO_TAGS: The package's source repository has no tags, so the source for the\nreported version could not be found.\n - FAILURE_REASON_SOURCE_UNAVAILABLE: The platform could not read the package's source repository. The\ncause is on the platform's side, not in the finding.\n - FAILURE_REASON_PACKAGE_LINK_FAILED: The platform could not link the finding to the package. The cause is\non the platform's side, not in the finding.\n - FAILURE_REASON_RETRIES_EXHAUSTED: Analysis failed on every attempt for a transient reason. The cause is\nusually on the platform's side, not in the finding.\n - FAILURE_REASON_SOURCE_TOO_LARGE: The package's source repository is larger than the platform can\nanalyze. The cause is on the platform's side, not in the finding.",
+        "description": "FailureReason is the category of a failed analysis. New values may\nappear; a client that does not know a value treats it as\nFAILURE_REASON_UNSPECIFIED.\n\n - FAILURE_REASON_UNSPECIFIED: No reason was recorded, or the file did not fail.\n - FAILURE_REASON_TOO_LARGE: The finding is larger than the platform processes.\n - FAILURE_REASON_UNSUPPORTED_ECOSYSTEM: The package's ecosystem is not one the platform analyzes.\n - FAILURE_REASON_NO_PACKAGE: The finding does not describe a package the platform can analyze.\n - FAILURE_REASON_NO_VERSION: The version of the package the finding is about could not be\ndetermined.\n - FAILURE_REASON_VERSION_NOT_PUBLISHED: The package exists, but the version in the finding is not a published\nrelease.\n - FAILURE_REASON_UNKNOWN_PACKAGE: No registry the platform checks publishes the package.\n - FAILURE_REASON_INVALID_COORDINATE: The package name or coordinate is malformed, or does not resolve to a\nsingle package.\n - FAILURE_REASON_NO_REPO_URL: No source repository was found for the package.\n - FAILURE_REASON_REPO_URL_NOT_GIT: The package's source repository is not a git repository.\n - FAILURE_REASON_REPO_HAS_NO_TAGS: The package's source repository has no tags, so the source for the\nreported version could not be found.\n - FAILURE_REASON_SOURCE_UNAVAILABLE: The platform could not read the package's source repository. The\ncause is on the platform's side, not in the finding.\n - FAILURE_REASON_PACKAGE_LINK_FAILED: The platform could not link the finding to the package. The cause is\non the platform's side, not in the finding.\n - FAILURE_REASON_RETRIES_EXHAUSTED: Analysis failed on every attempt for a transient reason. The cause is\nusually on the platform's side, not in the finding.\n - FAILURE_REASON_SOURCE_TOO_LARGE: The package's source repository is larger than the platform can\nanalyze. The cause is on the platform's side, not in the finding.\n - FAILURE_REASON_CONFIDENTIALITY_REFUSED: The platform refused to publish the finding because its record read\nas containing customer-confidential details, and quarantined it\ninstead. The cause is in the finding's content, not on the platform's\nside: resubmit it with the confidential details removed.",
         "enum": [
           "FAILURE_REASON_UNSPECIFIED",
           "FAILURE_REASON_TOO_LARGE",
@@ -846,7 +846,8 @@
           "FAILURE_REASON_SOURCE_UNAVAILABLE",
           "FAILURE_REASON_PACKAGE_LINK_FAILED",
           "FAILURE_REASON_RETRIES_EXHAUSTED",
-          "FAILURE_REASON_SOURCE_TOO_LARGE"
+          "FAILURE_REASON_SOURCE_TOO_LARGE",
+          "FAILURE_REASON_CONFIDENTIALITY_REFUSED"
         ],
         "type": "string"
       },
@@ -11298,7 +11299,7 @@
             }
           },
           {
-            "description": "embargo_ends_after keeps records whose public embargo end is at or after\nit, rounded up to the microsecond. With embargo_ends_before it forms the\nwindow [after, before); alone it is a lower bound. A record without an\nembargo end never matches. Send the same bounds on every page: the page\ntoken does not carry them.",
+            "description": "embargo_ends_after keeps records whose public embargo end is at or after\nit, rounded up to the microsecond. With embargo_ends_before it forms the\nwindow [after, before); alone it is a lower bound. A record without an\nembargo end never matches. Send the same bounds on every page: a\npage_token is valid only for the bounds it was minted under.",
             "in": "query",
             "name": "embargoEndsAfter",
             "schema": {
@@ -11332,11 +11333,19 @@
             }
           },
           {
-            "description": "cgp_id_prefix keeps records whose CGP ID starts with it, compared\nignoring case. It holds at most 18 ASCII letters, digits and hyphens.\nSend the same prefix on every page: the page token does not carry it.",
+            "description": "cgp_id_prefix keeps records whose CGP ID starts with it, compared\nignoring case. It holds at most 18 ASCII letters, digits and hyphens.\nSend the same prefix on every page. With another filter or an order_by, a\npage_token is valid only for the prefix it was minted under, compared\nignoring case.",
             "in": "query",
             "name": "cgpIdPrefix",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "disclosed keeps records whose served database_specific.disclosure status\nis DISCLOSED (true) or any other status (false); unset keeps both. Like\nhas_fix it is a yes/no predicate, not the status: a new status lands on\none side, and a filter on the status itself would be its own field. Send\nthe same value on every page: a page_token is valid only for the value\nit was minted under.",
+            "in": "query",
+            "name": "disclosed",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],

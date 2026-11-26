@@ -1,5 +1,5 @@
 ---
-date: 2026-11-24T18:17:18Z
+date: 2026-11-25T12:52:08Z
 title: "chainctl policy disable"
 slug: chainctl_policy_disable
 url: /platform/chainctl/chainctl-docs/chainctl_policy_disable/

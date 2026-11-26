@@ -1,5 +1,5 @@
 ---
-date: 2026-11-24T18:17:18Z
+date: 2026-11-25T12:52:08Z
 title: "chainctl develop claude"
 slug: chainctl_develop_claude
 url: /platform/chainctl/chainctl-docs/chainctl_develop_claude/
